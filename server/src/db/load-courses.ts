@@ -276,10 +276,320 @@ async function loadCourses() {
               "route": "/tutorial/network-security"
             }
           ]
+        },
+        {
+          "id": "web-application-security",
+          "title": "Web Application Security",
+          "description": "Hands-on introduction to web application security aligned with the OWASP Top 10. Learn how web apps work, where common vulnerabilities come from, and how to build and test secure applications.",
+          "category": "Web Security",
+          "level": "intermediate",
+          "total_modules": 6,
+          "total_time": 240,
+          "icon": "Globe",
+          "color": "red-400",
+          "tags": [
+            "Web Security",
+            "OWASP Top 10",
+            "HTTP",
+            "XSS",
+            "Authentication"
+          ],
+          "learning_objectives": [
+            "Understand HTTP, cookies, and session management",
+            "Map a web application's attack surface",
+            "Recognize common OWASP Top 10 vulnerability classes",
+            "Apply secure coding defenses for web applications",
+            "Use JWTs and authentication mechanisms safely"
+          ],
+          "modules": [
+            {
+              "id": "websec-http-fundamentals",
+              "title": "HTTP, Cookies & Sessions",
+              "description": "How browsers and servers communicate: requests, responses, headers, cookies, and sessions.",
+              "estimated_time": 35,
+              "prerequisites": [],
+              "route": "/tutorial/websec-http-fundamentals"
+            },
+            {
+              "id": "websec-recon-access-control",
+              "title": "Reconnaissance & Access Control",
+              "description": "Mapping a web application and understanding how access control should be enforced.",
+              "estimated_time": 40,
+              "prerequisites": [
+                "websec-http-fundamentals"
+              ],
+              "route": "/tutorial/websec-recon-access-control"
+            },
+            {
+              "id": "websec-injection",
+              "title": "Injection Flaws",
+              "description": "Why mixing untrusted input with queries or commands is dangerous, and how parameterization prevents it.",
+              "estimated_time": 45,
+              "prerequisites": [
+                "websec-recon-access-control"
+              ],
+              "route": "/tutorial/websec-injection"
+            },
+            {
+              "id": "websec-xss",
+              "title": "Cross-Site Scripting (XSS)",
+              "description": "How XSS arises in web pages and how output encoding and Content Security Policy defend against it.",
+              "estimated_time": 40,
+              "prerequisites": [
+                "websec-injection"
+              ],
+              "route": "/tutorial/websec-xss"
+            },
+            {
+              "id": "websec-server-side",
+              "title": "Server-Side Vulnerabilities",
+              "description": "Template injection, server-side request forgery, and safe server-side design.",
+              "estimated_time": 40,
+              "prerequisites": [
+                "websec-xss"
+              ],
+              "route": "/tutorial/websec-server-side"
+            },
+            {
+              "id": "websec-auth-jwt",
+              "title": "Authentication & JWT Security",
+              "description": "Secure login, session handling, and correct use of JSON Web Tokens.",
+              "estimated_time": 40,
+              "prerequisites": [
+                "websec-server-side"
+              ],
+              "route": "/tutorial/websec-auth-jwt"
+            }
+          ]
+        },
+        {
+          "id": "applied-cryptography",
+          "title": "Applied Cryptography",
+          "description": "Practical cryptography for security professionals. Go from encodings and classical ciphers to hashing, AES, RSA, Diffie-Hellman, and digital signatures, and learn how real systems use them correctly.",
+          "category": "Cryptography",
+          "level": "intermediate",
+          "total_modules": 5,
+          "total_time": 200,
+          "icon": "Lock",
+          "color": "yellow-400",
+          "tags": [
+            "Cryptography",
+            "Hashing",
+            "AES",
+            "RSA",
+            "Digital Signatures"
+          ],
+          "learning_objectives": [
+            "Distinguish encoding, hashing, and encryption",
+            "Store passwords securely using modern hash functions",
+            "Choose appropriate symmetric ciphers and modes",
+            "Understand the mathematics behind RSA and Diffie-Hellman",
+            "Explain how digital signatures provide authenticity"
+          ],
+          "modules": [
+            {
+              "id": "crypto-encoding-classical",
+              "title": "Encoding & Classical Ciphers",
+              "description": "The difference between encoding and encryption, and the history of classical ciphers.",
+              "estimated_time": 30,
+              "prerequisites": [],
+              "route": "/tutorial/crypto-encoding-classical"
+            },
+            {
+              "id": "crypto-hashing",
+              "title": "Hash Functions & Password Storage",
+              "description": "Properties of cryptographic hashes and how to store passwords safely.",
+              "estimated_time": 35,
+              "prerequisites": [
+                "crypto-encoding-classical"
+              ],
+              "route": "/tutorial/crypto-hashing"
+            },
+            {
+              "id": "crypto-symmetric-modes",
+              "title": "Symmetric Encryption & Block Modes",
+              "description": "AES, block cipher modes of operation, and why mode choice matters.",
+              "estimated_time": 40,
+              "prerequisites": [
+                "crypto-hashing"
+              ],
+              "route": "/tutorial/crypto-symmetric-modes"
+            },
+            {
+              "id": "crypto-rsa",
+              "title": "RSA in Practice",
+              "description": "The mathematics behind RSA and the parameter choices that keep it secure.",
+              "estimated_time": 50,
+              "prerequisites": [
+                "crypto-symmetric-modes"
+              ],
+              "route": "/tutorial/crypto-rsa"
+            },
+            {
+              "id": "crypto-dh-signatures",
+              "title": "Key Exchange & Digital Signatures",
+              "description": "Diffie-Hellman, elliptic curves, and how digital signatures provide authenticity.",
+              "estimated_time": 45,
+              "prerequisites": [
+                "crypto-rsa"
+              ],
+              "route": "/tutorial/crypto-dh-signatures"
+            }
+          ]
+        },
+        {
+          "id": "digital-forensics",
+          "title": "Digital Forensics",
+          "description": "Learn to investigate digital evidence. Cover the forensic process, file and metadata analysis, steganography, packet capture analysis, and memory and disk forensics.",
+          "category": "Forensics",
+          "level": "intermediate",
+          "total_modules": 5,
+          "total_time": 180,
+          "icon": "Search",
+          "color": "cyan-400",
+          "tags": [
+            "Forensics",
+            "Steganography",
+            "Wireshark",
+            "Incident Response",
+            "Evidence Handling"
+          ],
+          "learning_objectives": [
+            "Follow a sound forensic process and chain of custody",
+            "Analyze files, file signatures, and metadata",
+            "Detect hidden data and steganography",
+            "Reconstruct activity from network captures",
+            "Perform basic memory and disk analysis"
+          ],
+          "modules": [
+            {
+              "id": "forensics-intro",
+              "title": "Introduction to Digital Forensics",
+              "description": "The forensic process, chain of custody, and evidence handling.",
+              "estimated_time": 30,
+              "prerequisites": [],
+              "route": "/tutorial/forensics-intro"
+            },
+            {
+              "id": "forensics-file-analysis",
+              "title": "File Analysis & Metadata",
+              "description": "File signatures, metadata, and recovering data from files.",
+              "estimated_time": 35,
+              "prerequisites": [
+                "forensics-intro"
+              ],
+              "route": "/tutorial/forensics-file-analysis"
+            },
+            {
+              "id": "forensics-steganography",
+              "title": "Steganography & Hidden Data",
+              "description": "How data can be hidden in images, audio, and documents, and how analysts find it.",
+              "estimated_time": 35,
+              "prerequisites": [
+                "forensics-file-analysis"
+              ],
+              "route": "/tutorial/forensics-steganography"
+            },
+            {
+              "id": "forensics-network",
+              "title": "Network Forensics",
+              "description": "Analyzing packet captures to reconstruct network activity.",
+              "estimated_time": 40,
+              "prerequisites": [
+                "forensics-steganography"
+              ],
+              "route": "/tutorial/forensics-network"
+            },
+            {
+              "id": "forensics-memory-disk",
+              "title": "Memory & Disk Forensics",
+              "description": "Acquiring and analyzing disk images and memory dumps.",
+              "estimated_time": 40,
+              "prerequisites": [
+                "forensics-network"
+              ],
+              "route": "/tutorial/forensics-memory-disk"
+            }
+          ]
+        },
+        {
+          "id": "penetration-testing",
+          "title": "Penetration Testing",
+          "description": "A structured introduction to authorized penetration testing. Learn the methodology, how to scope and recon a target, enumerate and assess its attack surface, and report findings professionally.",
+          "category": "Penetration Testing",
+          "level": "intermediate",
+          "total_modules": 5,
+          "total_time": 180,
+          "icon": "Search",
+          "color": "orange-400",
+          "tags": [
+            "Penetration Testing",
+            "Methodology",
+            "Recon",
+            "Enumeration",
+            "Reporting"
+          ],
+          "learning_objectives": [
+            "Describe the phases of a penetration testing engagement",
+            "Define scope and rules of engagement before testing",
+            "Perform reconnaissance, scanning, and enumeration",
+            "Assess and prioritize vulnerabilities",
+            "Write a clear, professional findings report"
+          ],
+          "modules": [
+            {
+              "id": "pentest-methodology",
+              "title": "Pentest Methodology & Rules of Engagement",
+              "description": "What a penetration test is, the phases of an engagement, and the authorization, scoping, and legal groundwork that must come first.",
+              "estimated_time": 35,
+              "prerequisites": [],
+              "route": "/tutorial/pentest-methodology"
+            },
+            {
+              "id": "pentest-recon",
+              "title": "Reconnaissance & Scoping",
+              "description": "Passive and active information gathering, asset discovery, and staying within an agreed scope.",
+              "estimated_time": 40,
+              "prerequisites": [
+                "pentest-methodology"
+              ],
+              "route": "/tutorial/pentest-recon"
+            },
+            {
+              "id": "pentest-scanning-enum",
+              "title": "Scanning & Enumeration",
+              "description": "Identifying live hosts, open services, and software versions to build a map of the attack surface.",
+              "estimated_time": 40,
+              "prerequisites": [
+                "pentest-recon"
+              ],
+              "route": "/tutorial/pentest-scanning-enum"
+            },
+            {
+              "id": "pentest-vuln-assessment",
+              "title": "Vulnerability Assessment",
+              "description": "Turning enumeration results into a prioritized list of findings using scanners and manual verification.",
+              "estimated_time": 35,
+              "prerequisites": [
+                "pentest-scanning-enum"
+              ],
+              "route": "/tutorial/pentest-vuln-assessment"
+            },
+            {
+              "id": "pentest-reporting",
+              "title": "Reporting & Remediation",
+              "description": "Documenting findings with severity ratings, business impact, and clear, actionable remediation guidance.",
+              "estimated_time": 30,
+              "prerequisites": [
+                "pentest-vuln-assessment"
+              ],
+              "route": "/tutorial/pentest-reporting"
+            }
+          ]
         }
       ],
-      "featured_courses": ["cybersecurity-fundamentals", "linux-fundamentals", "computer-networks"],
-      "categories": ["Operating Systems", "Cybersecurity", "Programming", "Networking"]
+      "featured_courses": ["cybersecurity-fundamentals", "linux-fundamentals", "computer-networks", "web-application-security", "applied-cryptography", "digital-forensics", "penetration-testing"],
+      "categories": ["Operating Systems", "Cybersecurity", "Programming", "Networking", "Web Security", "Cryptography", "Forensics", "Penetration Testing"]
     };
     
     console.log(`📊 Found ${coursesData.courses.length} courses`);

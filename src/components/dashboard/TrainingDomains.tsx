@@ -45,6 +45,9 @@ const TrainingDomains: React.FC = () => {
       case 'neon-blue': return 'text-blue-400 border-blue-400/20 bg-blue-400/10';
       case 'neon-purple': return 'text-purple-400 border-purple-400/20 bg-purple-400/10';
       case 'yellow-400': return 'text-yellow-400 border-yellow-400/20 bg-yellow-400/10';
+      case 'red-400': return 'text-red-400 border-red-400/20 bg-red-400/10';
+      case 'cyan-400': return 'text-cyan-400 border-cyan-400/20 bg-cyan-400/10';
+      case 'orange-400': return 'text-orange-400 border-orange-400/20 bg-orange-400/10';
       default: return 'text-neon-green border-neon-green/20 bg-neon-green/10';
     }
   };

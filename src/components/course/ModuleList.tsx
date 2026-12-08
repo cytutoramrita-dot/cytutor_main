@@ -16,8 +16,12 @@ const ModuleList: React.FC<ModuleListProps> = ({ modules, courseColor }) => {
   const getCourseColorClasses = (color: string) => {
     const colorMap: Record<string, { bg: string; text: string }> = {
       'neon-green': { bg: 'bg-green-400/20', text: 'text-green-400' },
+      'neon-blue': { bg: 'bg-blue-400/20', text: 'text-blue-400' },
       'neon-purple': { bg: 'bg-purple-400/20', text: 'text-purple-400' },
       'yellow-400': { bg: 'bg-yellow-400/20', text: 'text-yellow-400' },
+      'red-400': { bg: 'bg-red-400/20', text: 'text-red-400' },
+      'cyan-400': { bg: 'bg-cyan-400/20', text: 'text-cyan-400' },
+      'orange-400': { bg: 'bg-orange-400/20', text: 'text-orange-400' },
     };
     return colorMap[color] || colorMap['neon-green'];
   };

@@ -202,4 +202,35 @@ export const LEARNING_PATHS: LearningPathDef[] = [
       { label: 'Host-Level Exploitation', nodes: [challenge('old_system')] },
     ],
   },
+  {
+    id: 'auth-session-attacks',
+    title: 'Authentication & Session Attacks Path',
+    goal: 'A narrow, technique-focused track on breaking authentication and trust mechanisms — from client-side cookie tampering through JWT claim forgery to cracking a weak signing secret.',
+    skills: ['Cookie Manipulation', 'Reflected XSS', 'JWT Claim Forgery', 'JWT Secret Cracking'],
+    color: 'neon-green',
+    icon: 'Lock',
+    stages: [
+      { label: 'Foundations', nodes: [module_('cybersecurity-fundamentals', 'security-identity-access')] },
+      { label: 'Cookie & Session Trust', nodes: [challenge('power-cookie'), challenge('ref-xss')] },
+      { label: 'Token Forgery', nodes: [challenge('jwt')] },
+      { label: 'Capstone — Secret Cracking', nodes: [challenge('secret-jwt')] },
+    ],
+  },
+  {
+    id: 'public-key-cryptography',
+    title: 'Public-Key Cryptography Path',
+    goal: "A follow-on for learners who've finished the Cryptography Path's foundations — sequences the asymmetric-crypto challenges by attack technique: key exchange, RSA attacks, then signatures and key leakage.",
+    skills: [
+      'Diffie-Hellman Key Exchange', 'Primitive Roots', 'Modular Inverse', 'Low-Exponent RSA Attack',
+      'Small-Modulus RSA Factoring', 'Digital Signature Verification', 'AES-GCM Key Derivation', 'Leaked-Bit Recovery',
+    ],
+    color: 'neon-purple',
+    icon: 'Database',
+    stages: [
+      { label: 'Foundations', nodes: [module_('cybersecurity-fundamentals', 'security-cryptography')] },
+      { label: 'Diffie-Hellman Key Exchange', nodes: [challenge('c3'), challenge('c3-1')] },
+      { label: 'RSA Attacks', nodes: [challenge('c6'), challenge('c6-1'), challenge('c6-2'), challenge('BabyRSA')] },
+      { label: 'Signatures & Key Leakage', nodes: [challenge('c11'), challenge('Death_note')] },
+    ],
+  },
 ];

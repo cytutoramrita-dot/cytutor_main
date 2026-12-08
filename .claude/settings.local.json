@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:3001/health\" -UseBasicParsing -TimeoutSec 3; $r.Content } catch { \"Backend not reachable: $_\" })",
+      "PowerShell($body = '{\"email\":\"mentor@demo.com\"}' ; try { $r = Invoke-WebRequest -Uri \"http://localhost:3001/api/auth/check-email\" -Method POST -Body $body -ContentType \"application/json\" -UseBasicParsing -TimeoutSec 5; $r.Content } catch { $_.Exception.Response.StatusCode; $stream = $_.Exception.Response.GetResponseStream\\(\\); $reader = New-Object System.IO.StreamReader\\($stream\\); $reader.ReadToEnd\\(\\) })",
+      "PowerShell([System.Environment]::GetEnvironmentVariable\\(\"COMSPEC\", \"Machine\"\\); [System.Environment]::GetEnvironmentVariable\\(\"COMSPEC\", \"User\"\\))",
+      "PowerShell($env:COMSPEC)",
+      "PowerShell(Get-Command choco -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-Command scoop -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-Command winget -ErrorAction SilentlyContinue)",
+      "PowerShell(python --version)",
+      "PowerShell(python -c \"import pptx; print\\('pptx ok'\\)\" 2>&1)",
+      "PowerShell(pip install python-pptx -q)",
+      "PowerShell(python \"c:\\\\Users\\\\Kavya\\\\My Drive\\\\Kavya Google Drive\\\\14 Engineering\\\\402 Cytutor\\\\Cytutor\\\\Cytutor_260414\\\\cytutor-1-main\\\\make_ppt.py\")",
+      "PowerShell(python \"c:\\\\Users\\\\Kavya\\\\My Drive\\\\Kavya Google Drive\\\\14 Engineering\\\\402 Cytutor\\\\Cytutor\\\\Cytutor_260414\\\\cytutor-1-main\\\\inspect_template.py\")",
+      "Read(//c/Users/Kavya/My Drive/Kavya Google Drive/14 Engineering/**)",
+      "Bash(ls .claude)",
+      "Bash(cat .claude/CLAUDE.md)",
+      "Bash(ls .claude/*.json)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "Bash(PGPASSWORD='Kavya@2005' psql -U postgres -h localhost -d cytutor -c \"SELECT id, email, role, is_email_verified FROM users WHERE email = 'koduru.kavyasri@gmail.com';\")",
+      "Bash(node -e ' *)"
+    ]
+  }
+}

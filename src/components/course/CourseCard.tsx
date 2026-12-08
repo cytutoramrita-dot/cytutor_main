@@ -30,6 +30,9 @@ const CourseCard: React.FC<CourseCardProps> = ({ course }) => {
       'neon-blue': { bg: 'bg-blue-400/10', border: 'border-blue-400/30', text: 'text-blue-400' },
       'neon-purple': { bg: 'bg-purple-400/10', border: 'border-purple-400/30', text: 'text-purple-400' },
       'yellow-400': { bg: 'bg-yellow-400/10', border: 'border-yellow-400/30', text: 'text-yellow-400' },
+      'red-400': { bg: 'bg-red-400/10', border: 'border-red-400/30', text: 'text-red-400' },
+      'cyan-400': { bg: 'bg-cyan-400/10', border: 'border-cyan-400/30', text: 'text-cyan-400' },
+      'orange-400': { bg: 'bg-orange-400/10', border: 'border-orange-400/30', text: 'text-orange-400' },
     };
     return colorMap[color] || colorMap['neon-green'];
   };

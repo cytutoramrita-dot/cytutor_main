@@ -97,6 +97,10 @@ const categoryToChallengeDomain: Record<string, string> = {
   'Computer Networks': 'Network Security',
   'Linux Fundamentals': 'Privilege Escalation',
   'Cybersecurity Fundamentals': 'Web Exploitation',
+  'Web Application Security': 'Web Exploitation',
+  'Applied Cryptography': 'Cryptography',
+  'Digital Forensics': 'Forensics',
+  'Penetration Testing': 'Web Exploitation',
 };
 
 // A few individual modules map to a more specific domain than their course as a whole.

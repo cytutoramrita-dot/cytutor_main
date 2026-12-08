@@ -33,6 +33,9 @@ Courses are structured collections of tutorials with defined prerequisites and l
 | Cybersecurity Fundamentals | Beginner | 6 | ~235 min | Cybersecurity |
 | Linux Fundamentals | Beginner | 7 | ~215 min | Operating Systems |
 | Computer Networks | Intermediate | 8 | ~320 min | Networking |
+| Web Application Security | Intermediate | 6 | ~240 min | Web Security |
+| Applied Cryptography | Intermediate | 5 | ~200 min | Cryptography |
+| Digital Forensics | Intermediate | 5 | ~180 min | Forensics |
 
 ---
 

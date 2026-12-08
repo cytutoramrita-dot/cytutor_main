@@ -1114,6 +1114,565 @@
       ],
       "author": "CyTutor Team",
       "createdAt": "2025-02-26T00:00:00Z"
+    },
+    {
+      "id": "websec-http-fundamentals",
+      "title": "Web Application Security - HTTP, Cookies & Sessions",
+      "description": "How browsers and servers communicate: requests, responses, headers, cookies, and sessions.",
+      "level": "intermediate",
+      "category": "Web Application Security",
+      "route": "/tutorial/websec-http-fundamentals",
+      "estimatedTime": 35,
+      "prerequisites": [],
+      "learningObjectives": [
+        "Understand the core concepts of http, cookies & sessions"
+      ],
+      "content": {
+        "sections": [
+          {
+            "title": "Overview",
+            "type": "text",
+            "content": "**HTTP, Cookies & Sessions**\\n\\nHow browsers and servers communicate: requests, responses, headers, cookies, and sessions.\\n\\nFull lesson content for this module is coming soon."
+          }
+        ]
+      },
+      "resources": [],
+      "author": "CyTutor Team",
+      "createdAt": "2026-10-01T00:00:00Z"
+    },
+    {
+      "id": "websec-recon-access-control",
+      "title": "Web Application Security - Reconnaissance & Access Control",
+      "description": "Mapping a web application and understanding how access control should be enforced.",
+      "level": "intermediate",
+      "category": "Web Application Security",
+      "route": "/tutorial/websec-recon-access-control",
+      "estimatedTime": 40,
+      "prerequisites": [
+        "websec-http-fundamentals"
+      ],
+      "learningObjectives": [
+        "Understand the core concepts of reconnaissance & access control"
+      ],
+      "content": {
+        "sections": [
+          {
+            "title": "Overview",
+            "type": "text",
+            "content": "**Reconnaissance & Access Control**\\n\\nMapping a web application and understanding how access control should be enforced.\\n\\nFull lesson content for this module is coming soon."
+          }
+        ]
+      },
+      "resources": [],
+      "author": "CyTutor Team",
+      "createdAt": "2026-10-01T00:00:00Z"
+    },
+    {
+      "id": "websec-injection",
+      "title": "Web Application Security - Injection Flaws",
+      "description": "Why mixing untrusted input with queries or commands is dangerous, and how parameterization prevents it.",
+      "level": "intermediate",
+      "category": "Web Application Security",
+      "route": "/tutorial/websec-injection",
+      "estimatedTime": 45,
+      "prerequisites": [
+        "websec-recon-access-control"
+      ],
+      "learningObjectives": [
+        "Understand the core concepts of injection flaws"
+      ],
+      "content": {
+        "sections": [
+          {
+            "title": "Overview",
+            "type": "text",
+            "content": "**Injection Flaws**\\n\\nWhy mixing untrusted input with queries or commands is dangerous, and how parameterization prevents it.\\n\\nFull lesson content for this module is coming soon."
+          }
+        ]
+      },
+      "resources": [],
+      "author": "CyTutor Team",
+      "createdAt": "2026-10-01T00:00:00Z"
+    },
+    {
+      "id": "websec-xss",
+      "title": "Web Application Security - Cross-Site Scripting (XSS)",
+      "description": "How XSS arises in web pages and how output encoding and Content Security Policy defend against it.",
+      "level": "intermediate",
+      "category": "Web Application Security",
+      "route": "/tutorial/websec-xss",
+      "estimatedTime": 40,
+      "prerequisites": [
+        "websec-injection"
+      ],
+      "learningObjectives": [
+        "Understand the core concepts of cross-site scripting (xss)"
+      ],
+      "content": {
+        "sections": [
+          {
+            "title": "Overview",
+            "type": "text",
+            "content": "**Cross-Site Scripting (XSS)**\\n\\nHow XSS arises in web pages and how output encoding and Content Security Policy defend against it.\\n\\nFull lesson content for this module is coming soon."
+          }
+        ]
+      },
+      "resources": [],
+      "author": "CyTutor Team",
+      "createdAt": "2026-10-01T00:00:00Z"
+    },
+    {
+      "id": "websec-server-side",
+      "title": "Web Application Security - Server-Side Vulnerabilities",
+      "description": "Template injection, server-side request forgery, and safe server-side design.",
+      "level": "intermediate",
+      "category": "Web Application Security",
+      "route": "/tutorial/websec-server-side",
+      "estimatedTime": 40,
+      "prerequisites": [
+        "websec-xss"
+      ],
+      "learningObjectives": [
+        "Understand the core concepts of server-side vulnerabilities"
+      ],
+      "content": {
+        "sections": [
+          {
+            "title": "Overview",
+            "type": "text",
+            "content": "**Server-Side Vulnerabilities**\\n\\nTemplate injection, server-side request forgery, and safe server-side design.\\n\\nFull lesson content for this module is coming soon."
+          }
+        ]
+      },
+      "resources": [],
+      "author": "CyTutor Team",
+      "createdAt": "2026-10-01T00:00:00Z"
+    },
+    {
+      "id": "websec-auth-jwt",
+      "title": "Web Application Security - Authentication & JWT Security",
+      "description": "Secure login, session handling, and correct use of JSON Web Tokens.",
+      "level": "intermediate",
+      "category": "Web Application Security",
+      "route": "/tutorial/websec-auth-jwt",
+      "estimatedTime": 40,
+      "prerequisites": [
+        "websec-server-side"
+      ],
+      "learningObjectives": [
+        "Understand the core concepts of authentication & jwt security"
+      ],
+      "content": {
+        "sections": [
+          {
+            "title": "Overview",
+            "type": "text",
+            "content": "**Authentication & JWT Security**\\n\\nSecure login, session handling, and correct use of JSON Web Tokens.\\n\\nFull lesson content for this module is coming soon."
+          }
+        ]
+      },
+      "resources": [],
+      "author": "CyTutor Team",
+      "createdAt": "2026-10-01T00:00:00Z"
+    },
+    {
+      "id": "crypto-encoding-classical",
+      "title": "Applied Cryptography - Encoding & Classical Ciphers",
+      "description": "The difference between encoding and encryption, and the history of classical ciphers.",
+      "level": "intermediate",
+      "category": "Applied Cryptography",
+      "route": "/tutorial/crypto-encoding-classical",
+      "estimatedTime": 30,
+      "prerequisites": [],
+      "learningObjectives": [
+        "Understand the core concepts of encoding & classical ciphers"
+      ],
+      "content": {
+        "sections": [
+          {
+            "title": "Overview",
+            "type": "text",
+            "content": "**Encoding & Classical Ciphers**\\n\\nThe difference between encoding and encryption, and the history of classical ciphers.\\n\\nFull lesson content for this module is coming soon."
+          }
+        ]
+      },
+      "resources": [],
+      "author": "CyTutor Team",
+      "createdAt": "2026-10-01T00:00:00Z"
+    },
+    {
+      "id": "crypto-hashing",
+      "title": "Applied Cryptography - Hash Functions & Password Storage",
+      "description": "Properties of cryptographic hashes and how to store passwords safely.",
+      "level": "intermediate",
+      "category": "Applied Cryptography",
+      "route": "/tutorial/crypto-hashing",
+      "estimatedTime": 35,
+      "prerequisites": [
+        "crypto-encoding-classical"
+      ],
+      "learningObjectives": [
+        "Understand the core concepts of hash functions & password storage"
+      ],
+      "content": {
+        "sections": [
+          {
+            "title": "Overview",
+            "type": "text",
+            "content": "**Hash Functions & Password Storage**\\n\\nProperties of cryptographic hashes and how to store passwords safely.\\n\\nFull lesson content for this module is coming soon."
+          }
+        ]
+      },
+      "resources": [],
+      "author": "CyTutor Team",
+      "createdAt": "2026-10-01T00:00:00Z"
+    },
+    {
+      "id": "crypto-symmetric-modes",
+      "title": "Applied Cryptography - Symmetric Encryption & Block Modes",
+      "description": "AES, block cipher modes of operation, and why mode choice matters.",
+      "level": "intermediate",
+      "category": "Applied Cryptography",
+      "route": "/tutorial/crypto-symmetric-modes",
+      "estimatedTime": 40,
+      "prerequisites": [
+        "crypto-hashing"
+      ],
+      "learningObjectives": [
+        "Understand the core concepts of symmetric encryption & block modes"
+      ],
+      "content": {
+        "sections": [
+          {
+            "title": "Overview",
+            "type": "text",
+            "content": "**Symmetric Encryption & Block Modes**\\n\\nAES, block cipher modes of operation, and why mode choice matters.\\n\\nFull lesson content for this module is coming soon."
+          }
+        ]
+      },
+      "resources": [],
+      "author": "CyTutor Team",
+      "createdAt": "2026-10-01T00:00:00Z"
+    },
+    {
+      "id": "crypto-rsa",
+      "title": "Applied Cryptography - RSA in Practice",
+      "description": "The mathematics behind RSA and the parameter choices that keep it secure.",
+      "level": "intermediate",
+      "category": "Applied Cryptography",
+      "route": "/tutorial/crypto-rsa",
+      "estimatedTime": 50,
+      "prerequisites": [
+        "crypto-symmetric-modes"
+      ],
+      "learningObjectives": [
+        "Understand the core concepts of rsa in practice"
+      ],
+      "content": {
+        "sections": [
+          {
+            "title": "Overview",
+            "type": "text",
+            "content": "**RSA in Practice**\\n\\nThe mathematics behind RSA and the parameter choices that keep it secure.\\n\\nFull lesson content for this module is coming soon."
+          }
+        ]
+      },
+      "resources": [],
+      "author": "CyTutor Team",
+      "createdAt": "2026-10-01T00:00:00Z"
+    },
+    {
+      "id": "crypto-dh-signatures",
+      "title": "Applied Cryptography - Key Exchange & Digital Signatures",
+      "description": "Diffie-Hellman, elliptic curves, and how digital signatures provide authenticity.",
+      "level": "intermediate",
+      "category": "Applied Cryptography",
+      "route": "/tutorial/crypto-dh-signatures",
+      "estimatedTime": 45,
+      "prerequisites": [
+        "crypto-rsa"
+      ],
+      "learningObjectives": [
+        "Understand the core concepts of key exchange & digital signatures"
+      ],
+      "content": {
+        "sections": [
+          {
+            "title": "Overview",
+            "type": "text",
+            "content": "**Key Exchange & Digital Signatures**\\n\\nDiffie-Hellman, elliptic curves, and how digital signatures provide authenticity.\\n\\nFull lesson content for this module is coming soon."
+          }
+        ]
+      },
+      "resources": [],
+      "author": "CyTutor Team",
+      "createdAt": "2026-10-01T00:00:00Z"
+    },
+    {
+      "id": "forensics-intro",
+      "title": "Digital Forensics - Introduction to Digital Forensics",
+      "description": "The forensic process, chain of custody, and evidence handling.",
+      "level": "intermediate",
+      "category": "Digital Forensics",
+      "route": "/tutorial/forensics-intro",
+      "estimatedTime": 30,
+      "prerequisites": [],
+      "learningObjectives": [
+        "Understand the core concepts of introduction to digital forensics"
+      ],
+      "content": {
+        "sections": [
+          {
+            "title": "Overview",
+            "type": "text",
+            "content": "**Introduction to Digital Forensics**\\n\\nThe forensic process, chain of custody, and evidence handling.\\n\\nFull lesson content for this module is coming soon."
+          }
+        ]
+      },
+      "resources": [],
+      "author": "CyTutor Team",
+      "createdAt": "2026-10-01T00:00:00Z"
+    },
+    {
+      "id": "forensics-file-analysis",
+      "title": "Digital Forensics - File Analysis & Metadata",
+      "description": "File signatures, metadata, and recovering data from files.",
+      "level": "intermediate",
+      "category": "Digital Forensics",
+      "route": "/tutorial/forensics-file-analysis",
+      "estimatedTime": 35,
+      "prerequisites": [
+        "forensics-intro"
+      ],
+      "learningObjectives": [
+        "Understand the core concepts of file analysis & metadata"
+      ],
+      "content": {
+        "sections": [
+          {
+            "title": "Overview",
+            "type": "text",
+            "content": "**File Analysis & Metadata**\\n\\nFile signatures, metadata, and recovering data from files.\\n\\nFull lesson content for this module is coming soon."
+          }
+        ]
+      },
+      "resources": [],
+      "author": "CyTutor Team",
+      "createdAt": "2026-10-01T00:00:00Z"
+    },
+    {
+      "id": "forensics-steganography",
+      "title": "Digital Forensics - Steganography & Hidden Data",
+      "description": "How data can be hidden in images, audio, and documents, and how analysts find it.",
+      "level": "intermediate",
+      "category": "Digital Forensics",
+      "route": "/tutorial/forensics-steganography",
+      "estimatedTime": 35,
+      "prerequisites": [
+        "forensics-file-analysis"
+      ],
+      "learningObjectives": [
+        "Understand the core concepts of steganography & hidden data"
+      ],
+      "content": {
+        "sections": [
+          {
+            "title": "Overview",
+            "type": "text",
+            "content": "**Steganography & Hidden Data**\\n\\nHow data can be hidden in images, audio, and documents, and how analysts find it.\\n\\nFull lesson content for this module is coming soon."
+          }
+        ]
+      },
+      "resources": [],
+      "author": "CyTutor Team",
+      "createdAt": "2026-10-01T00:00:00Z"
+    },
+    {
+      "id": "forensics-network",
+      "title": "Digital Forensics - Network Forensics",
+      "description": "Analyzing packet captures to reconstruct network activity.",
+      "level": "intermediate",
+      "category": "Digital Forensics",
+      "route": "/tutorial/forensics-network",
+      "estimatedTime": 40,
+      "prerequisites": [
+        "forensics-steganography"
+      ],
+      "learningObjectives": [
+        "Understand the core concepts of network forensics"
+      ],
+      "content": {
+        "sections": [
+          {
+            "title": "Overview",
+            "type": "text",
+            "content": "**Network Forensics**\\n\\nAnalyzing packet captures to reconstruct network activity.\\n\\nFull lesson content for this module is coming soon."
+          }
+        ]
+      },
+      "resources": [],
+      "author": "CyTutor Team",
+      "createdAt": "2026-10-01T00:00:00Z"
+    },
+    {
+      "id": "forensics-memory-disk",
+      "title": "Digital Forensics - Memory & Disk Forensics",
+      "description": "Acquiring and analyzing disk images and memory dumps.",
+      "level": "intermediate",
+      "category": "Digital Forensics",
+      "route": "/tutorial/forensics-memory-disk",
+      "estimatedTime": 40,
+      "prerequisites": [
+        "forensics-network"
+      ],
+      "learningObjectives": [
+        "Understand the core concepts of memory & disk forensics"
+      ],
+      "content": {
+        "sections": [
+          {
+            "title": "Overview",
+            "type": "text",
+            "content": "**Memory & Disk Forensics**\\n\\nAcquiring and analyzing disk images and memory dumps.\\n\\nFull lesson content for this module is coming soon."
+          }
+        ]
+      },
+      "resources": [],
+      "author": "CyTutor Team",
+      "createdAt": "2026-10-01T00:00:00Z"
+    },
+    {
+      "id": "pentest-methodology",
+      "title": "Penetration Testing - Pentest Methodology & Rules of Engagement",
+      "description": "What a penetration test is, the phases of an engagement, and the authorization, scoping, and legal groundwork that must come first.",
+      "level": "intermediate",
+      "category": "Penetration Testing",
+      "route": "/tutorial/pentest-methodology",
+      "estimatedTime": 35,
+      "prerequisites": [],
+      "learningObjectives": [
+        "Understand the core concepts of pentest methodology & rules of engagement"
+      ],
+      "content": {
+        "sections": [
+          {
+            "title": "Overview",
+            "type": "text",
+            "content": "**Pentest Methodology & Rules of Engagement**\n\nWhat a penetration test is, the phases of an engagement, and the authorization, scoping, and legal groundwork that must come first.\n\nFull lesson content for this module is coming soon."
+          }
+        ]
+      },
+      "resources": [],
+      "author": "CyTutor Team",
+      "createdAt": "2026-10-01T00:00:00Z"
+    },
+    {
+      "id": "pentest-recon",
+      "title": "Penetration Testing - Reconnaissance & Scoping",
+      "description": "Passive and active information gathering, asset discovery, and staying within an agreed scope.",
+      "level": "intermediate",
+      "category": "Penetration Testing",
+      "route": "/tutorial/pentest-recon",
+      "estimatedTime": 40,
+      "prerequisites": [
+        "pentest-methodology"
+      ],
+      "learningObjectives": [
+        "Understand the core concepts of reconnaissance & scoping"
+      ],
+      "content": {
+        "sections": [
+          {
+            "title": "Overview",
+            "type": "text",
+            "content": "**Reconnaissance & Scoping**\n\nPassive and active information gathering, asset discovery, and staying within an agreed scope.\n\nFull lesson content for this module is coming soon."
+          }
+        ]
+      },
+      "resources": [],
+      "author": "CyTutor Team",
+      "createdAt": "2026-10-01T00:00:00Z"
+    },
+    {
+      "id": "pentest-scanning-enum",
+      "title": "Penetration Testing - Scanning & Enumeration",
+      "description": "Identifying live hosts, open services, and software versions to build a map of the attack surface.",
+      "level": "intermediate",
+      "category": "Penetration Testing",
+      "route": "/tutorial/pentest-scanning-enum",
+      "estimatedTime": 40,
+      "prerequisites": [
+        "pentest-recon"
+      ],
+      "learningObjectives": [
+        "Understand the core concepts of scanning & enumeration"
+      ],
+      "content": {
+        "sections": [
+          {
+            "title": "Overview",
+            "type": "text",
+            "content": "**Scanning & Enumeration**\n\nIdentifying live hosts, open services, and software versions to build a map of the attack surface.\n\nFull lesson content for this module is coming soon."
+          }
+        ]
+      },
+      "resources": [],
+      "author": "CyTutor Team",
+      "createdAt": "2026-10-01T00:00:00Z"
+    },
+    {
+      "id": "pentest-vuln-assessment",
+      "title": "Penetration Testing - Vulnerability Assessment",
+      "description": "Turning enumeration results into a prioritized list of findings using scanners and manual verification.",
+      "level": "intermediate",
+      "category": "Penetration Testing",
+      "route": "/tutorial/pentest-vuln-assessment",
+      "estimatedTime": 35,
+      "prerequisites": [
+        "pentest-scanning-enum"
+      ],
+      "learningObjectives": [
+        "Understand the core concepts of vulnerability assessment"
+      ],
+      "content": {
+        "sections": [
+          {
+            "title": "Overview",
+            "type": "text",
+            "content": "**Vulnerability Assessment**\n\nTurning enumeration results into a prioritized list of findings using scanners and manual verification.\n\nFull lesson content for this module is coming soon."
+          }
+        ]
+      },
+      "resources": [],
+      "author": "CyTutor Team",
+      "createdAt": "2026-10-01T00:00:00Z"
+    },
+    {
+      "id": "pentest-reporting",
+      "title": "Penetration Testing - Reporting & Remediation",
+      "description": "Documenting findings with severity ratings, business impact, and clear, actionable remediation guidance.",
+      "level": "intermediate",
+      "category": "Penetration Testing",
+      "route": "/tutorial/pentest-reporting",
+      "estimatedTime": 30,
+      "prerequisites": [
+        "pentest-vuln-assessment"
+      ],
+      "learningObjectives": [
+        "Understand the core concepts of reporting & remediation"
+      ],
+      "content": {
+        "sections": [
+          {
+            "title": "Overview",
+            "type": "text",
+            "content": "**Reporting & Remediation**\n\nDocumenting findings with severity ratings, business impact, and clear, actionable remediation guidance.\n\nFull lesson content for this module is coming soon."
+          }
+        ]
+      },
+      "resources": [],
+      "author": "CyTutor Team",
+      "createdAt": "2026-10-01T00:00:00Z"
     }
   ]
 }
