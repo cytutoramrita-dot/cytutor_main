@@ -68,7 +68,7 @@
         "Double URL encoding can bypass basic filters"
       ],
       "docker": {
-        "image": "Cytutor/path-traversal",
+        "image": "cytutor/path-traversal",
         "port": 5000
       }
     },
@@ -104,7 +104,7 @@
         "Look for exploitable sudo configurations or outdated binaries"
       ],
       "docker": {
-        "image": "cytutor/old_system",
+        "image": "chandan22076/old_system",
         "port": 22
       }
     },
@@ -155,11 +155,12 @@
   "type": "web",
   "hints": [
     "Inspect token payload and signature algorithm",
-    "Try forging or modifying claims"
+    "Try forging or modifying claims",
+    "Check /robots.txt for a clue pointing to an exposed backup configuration containing the JWT signing secret."
   ],
   "docker": {
     "image": "cytutor/jwt",
-    "port": 3000
+    "port": 5000
   }
 },
     {
@@ -333,7 +334,7 @@
       "category": "Cryptography",
       "difficulty": "Easy",
       "points": 40,
-    "description":  "Alice and Bob are setting up a simple cryptosystem for secure communication. They agree on a large prime modulus p = 991 and choose a generator-like element g = 209.\n\nDuring the key exchange, Alice sends Bob the value g. Bob needs to compute the modular inverse of g modulo p to complete the protocol. However, Bob got stuck and needs your help.\n\nYour task is to find the integer d such that:\n\ng × d ≡ 1 (mod p)\n\nThat means:\n\n(209 × d) mod 991 = 1.The flag fomrat is Cytutor{generator:answer}",
+    "description":  "Alice and Bob are setting up a simple cryptosystem for secure communication. They agree on a large prime modulus p = 991 and choose a generator-like element g = 209.\n\nDuring the key exchange, Alice sends Bob the value g. Bob needs to compute the modular inverse of g modulo p to complete the protocol. However, Bob got stuck and needs your help.\n\nYour task is to find the integer d such that:\n\ng × d ≡ 1 (mod p)\n\nThat means:\n\n(209 × d) mod 991 = 1.The flag fomrat is Cytutor{inverse:answer}",
       "flag": "Cytutor{inverse:569}",
       "type": "description",
       "hints": [
@@ -348,11 +349,11 @@
       "category": "Cryptography",
       "difficulty": "Medium",
       "points": 55,
-        "description": "Alice and Bob are experimenting with a Diffie–Hellman key exchange over a prime field. They agree on a large prime modulus:\n\np = 28151\n\nBefore starting the exchange, they need to choose a generator g of the multiplicative group Z_p^*. Alice wants the smallest possible generator to keep things efficient. But Bob forgot how to find one!\n\nYour task is to find the **smallest primitive root modulo p**.\n\nA number g is a primitive root modulo p if it generates the entire group under multiplication, meaning:\n\nord(g) = p - 1\n\nTo verify that g is a generator, it must satisfy:\n\ng^((p-1)/q) mod p != 1 for every prime factor q of (p-1).\n\nInput:\np = 28151\n\nOutput:\nFind the smallest g > 1 such that the above condition holds.The flag format is Cytutor{inverse:answer}",
+        "description": "Alice and Bob are experimenting with a Diffie–Hellman key exchange over a prime field. They agree on a large prime modulus:\n\np = 28151\n\nBefore starting the exchange, they need to choose a generator g of the multiplicative group Z_p^*. Alice wants the smallest possible generator to keep things efficient. But Bob forgot how to find one!\n\nYour task is to find the **smallest primitive root modulo p**.\n\nA number g is a primitive root modulo p if it generates the entire group under multiplication, meaning:\n\nord(g) = p - 1\n\nTo verify that g is a generator, it must satisfy:\n\ng^((p-1)/q) mod p != 1 for every prime factor q of (p-1).\n\nInput:\np = 28151\n\nOutput:\nFind the smallest g > 1 such that the above condition holds.The flag format is Cytutor{generator:answer}",
       "flag": "Cytutor{generator:7}",
       "type": "description",
       "hints": [
-	"Factorize p-1 = 28150. A primitive root g must satisfy pow(g, (p-1)//q, p) != 1 for every prime factor q of p-1."
+	"Factorize p-1. A primitive root g must satisfy pow(g, (p-1)//q, p) != 1 for every prime factor q of p-1."
       ]
     },
      {
@@ -420,7 +421,8 @@
   "Try deriving the AES key from common passphrases2 using MD5. ECB mode is deterministic, so dictionary attacks work."
       ],
       "fileAttachments": [
-       "/challenge-files/AES"
+       "/challenge-files/AES/enc.txt",
+       "/challenge-files/AES/phrase_list.txt"
       ]
 
     },
@@ -451,9 +453,12 @@
       "hints": [
     "Use the public key to verify the signature.Only one update will pass. Then derive the AES key as SHA256(signature || message) and decrypt encrypted_flag.bin."
       ],
-        "fileAttachments": [
-        "/challenge-files/Signed_or_not"
-      ]
+       "fileAttachments": [
+  "/challenge-files/Signed_or_not/public.pem",
+  "/challenge-files/Signed_or_not/update1.txt",
+  "/challenge-files/Signed_or_not/update2.txt",
+  "/challenge-files/Signed_or_not/signature.sig"
+]
     },
      {
     "id": "c13",
@@ -469,7 +474,7 @@
       ]
       ,
         "fileAttachments": [
-        "/challenge-files/Knapsack_Mystery"
+        "/challenge-files/Knapsack_Mystery/challenge.txt"
       ]
     },
     {
@@ -516,7 +521,7 @@
       ]
       ,
         "fileAttachments": [
-        "/challenge-files/Baby_RSA"
+        "/challenge-files/Baby_RSA/challenge.py"
       ]
     },
      {
@@ -543,7 +548,7 @@
       "type": "downloadable",
       "hints": null,
         "fileAttachments": [
-        "/challenge-files/Historic_Site"
+         "/challenge-files/Historic_Divine/historic_divine.jpeg"
       ]
     },
      {
@@ -557,7 +562,7 @@
       "type": "downloadable",
       "hints":null,
     "fileAttachments":[
-        "/challenge-files/Skating"
+        "/challenge-files/Skating/image.png"
 
     ]    
     },
@@ -572,7 +577,7 @@
       "type": "downloadable",
       "hints":null,
     "fileAttachments":[
-        "/challenge-files/Beautiful_Date"
+        "/challenge-files/Beautiful_Date/date.jpeg"
       ]
     }
   ]
