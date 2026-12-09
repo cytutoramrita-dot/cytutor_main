@@ -80,6 +80,8 @@ const baseConfig = {
     portMax: parseInt(process.env.CHALLENGE_PORT_MAX || '20000', 10),
     timeoutMinutes: parseInt(process.env.CHALLENGE_TIMEOUT_MINUTES || '45', 10),
     hostIp: process.env.HOST_IP || undefined, // Optional override
+challengePublicHost: process.env.CHALLENGE_PUBLIC_HOST || undefined,
+challengePublicProtocol: process.env.CHALLENGE_PUBLIC_PROTOCOL || 'http',
   },
   
   // Email configuration
@@ -108,6 +110,12 @@ const baseConfig = {
 // Development-specific configuration
 const developmentConfig = {
   ...baseConfig,
+
+  // Higher API limit for local development
+  rateLimit: {
+    ...baseConfig.rateLimit,
+    max: parseInt(process.env.DEV_RATE_LIMIT_MAX || '500', 10),
+  },
   
   cors: {
     origins: [
