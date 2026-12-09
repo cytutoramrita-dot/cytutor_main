@@ -164,7 +164,9 @@ router.post('/', authenticate, async (req: AuthRequest, res) => {
 // GET /classrooms/pending — admin only: list classrooms awaiting approval
 // Must be before /:id routes
 router.get('/pending', authenticate, async (req: AuthRequest, res) => {
-  if (!requireAdmin(req, res)) return;
+  if (req.user?.role !== 'admin') {
+    return res.json([]);
+}
   try {
     const result = await query(
       `SELECT c.*, u.full_name AS creator_name, u.email AS creator_email
