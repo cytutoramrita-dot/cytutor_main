@@ -1,5 +1,5 @@
 /**
- * communityApi.ts
+ * communityApi.ts  –  services/communityApi.ts
  *
  * All API calls related to the Community feature.
  * Import this wherever you need to talk to /api/communities.
@@ -9,9 +9,40 @@
  */
 
 import api from './api';
-import type { Community, CommunityMember, CommunityJoinRequest } from '../types';
 
-export type { Community, CommunityMember, CommunityJoinRequest as JoinRequest };
+// ── Types ──────────────────────────────────────────────────────────────────
+
+export interface Community {
+  id: string;
+  name: string;
+  description?: string;
+  is_public: boolean;
+  avg_score: number;
+  max_members: number;
+  member_count: number;
+  leader_username: string;
+  leader_avatar?: string;
+  created_at: string;
+}
+
+export interface CommunityMember {
+  id: string;
+  username: string;
+  avatar?: string;
+  experience_level: string;
+  role: 'leader' | 'member';
+  community_score: number;
+  joined_at: string;
+  rank: number;
+}
+
+export interface JoinRequest {
+  id: string;
+  username: string;
+  avatar?: string;
+  experience_level: string;
+  requested_at: string;
+}
 
 // ── API calls ──────────────────────────────────────────────────────────────
 
@@ -21,18 +52,24 @@ export const getAllCommunities = async (): Promise<Community[]> => {
   return res.data.communities;
 };
 
-/** Total pending join requests across every community the caller leads (navbar badge) */
-export const getMyPendingRequestCount = async (): Promise<number> => {
-  const res = await api.get('/communities/leading/pending-count');
-  return res.data.count;
-};
-
 /** Get one community with its ranked member list */
 export const getCommunityDetail = async (
   id: string
-): Promise<{ community: Community; members: CommunityMember[]; my_status: string | null }> => {
+): Promise<{ community: Community; members: CommunityMember[] }> => {
   const res = await api.get(`/communities/${id}`);
   return res.data;
+};
+
+/** Get current user's membership status in a community */
+export const getMemberStatus = async (
+  communityId: string
+): Promise<{ status: string | null }> => {
+  try {
+    const res = await api.get(`/communities/${communityId}/my-status`);
+    return res.data;
+  } catch {
+    return { status: null };
+  }
 };
 
 /** Create a new community; caller becomes the leader */
@@ -41,9 +78,8 @@ export const createCommunity = async (data: {
   description?: string;
   is_public?: boolean;
   max_members?: number;
-}): Promise<{ community: Community }> => {
+}) => {
   const res = await api.post('/communities', data);
-  return res.data;
 };
 
 /** Send a join request to a community */
@@ -53,7 +89,7 @@ export const joinCommunity = async (communityId: string): Promise<{ message: str
 };
 
 /** Leader only: get all pending join requests */
-export const getPendingRequests = async (communityId: string): Promise<CommunityJoinRequest[]> => {
+export const getPendingRequests = async (communityId: string): Promise<JoinRequest[]> => {
   const res = await api.get(`/communities/${communityId}/requests`);
   return res.data.requests;
 };
