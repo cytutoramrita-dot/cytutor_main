@@ -7,6 +7,9 @@
  *   When a user solves a challenge, call `awardCommunityScore(userId, points)`.
  *   This adds the challenge points to every community where the user is an
  *   approved member, then recalculates that community's average score.
+ *
+ * Call `awardCommunityScore` from the existing challenges route
+ * (server/src/routes/challenges.ts) right after you award XP/total_points.
  */
 
 import { query } from '../db/index.js';
