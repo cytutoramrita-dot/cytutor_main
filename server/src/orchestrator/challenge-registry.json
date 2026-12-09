@@ -29,7 +29,7 @@
   {
     "id": "path-traversal",
     "name": "Path Traversal",
-    "image": "Cytutor/path-traversal",
+    "image": "cytutor/path-traversal",
     "internalPort": 5000,
     "description": "Exploit path traversal vulnerability using double URL encoding.",
     "category": "Web Exploitation",
@@ -47,7 +47,7 @@
   {
     "id": "old_system",
     "name": "Old System",
-    "image": "cytutor/old_system",
+    "image": "chandan22076/old_system",
     "internalPort": 22,
     "description": "Something new emerges whenever the old reveals its cracks. Username:ctfuser;password:ctfuser@123",
     "category": "Privilege Escalation",
@@ -75,7 +75,7 @@
     "id": "jwt",
     "name": "JWT Forgery",
     "image": "cytutor/jwt",
-    "internalPort": 3000,
+    "internalPort": 5000,
     "description": "Manipulate JWT claims to gain unauthorized access.",
     "category": "Web Exploitation",
     "difficulty": "Medium"
