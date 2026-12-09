@@ -1,15 +1,18 @@
-import { defineConfig } from 'vitest/config';
+import path from 'path';
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
-export default defineConfig({
-  test: {
-    globals: true,
-    environment: 'node',
-    setupFiles: ['./tests/setup.ts'],
-    include: ['tests/**/*.test.ts'],
-    env: {
-      NODE_ENV: 'test',
-      DATABASE_URL: 'postgresql://postgres:password@localhost:5432/cytutor_test',
-      JWT_SECRET: 'test-jwt-secret-do-not-use-in-production',
-    },
-  },
+export default defineConfig(() => {
+    return {
+      server: {
+        port: 3000,
+        host: '0.0.0.0',
+      },
+      plugins: [react()],
+      resolve: {
+        alias: {
+          '@': path.resolve(__dirname, '.'),
+        }
+      }
+    };
 });
