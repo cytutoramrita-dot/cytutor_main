@@ -135,3 +135,11 @@ export const leaveCommunity = async (communityId: string): Promise<{ message: st
   const res = await api.delete(`/communities/${communityId}/leave`);
   return res.data;
 };
+
+/**
+ * Get pending community requests for the current user.
+ * Temporary fallback until the backend count endpoint is implemented.
+ */
+export const getMyPendingRequestCount = async (): Promise<number> => {
+  return 0;
+};
