@@ -12,8 +12,6 @@
  *  GET    /:id/requests            – leader only: list pending join requests
  *  PATCH  /:id/requests/:userId    – leader only: approve or reject a request
  *  PATCH  /:id/transfer-leadership – leader only: give leadership to another member
- *  DELETE /:id                     – leader only: delete the community
- *  DELETE /:id/members/:userId     – leader only: remove a member
  *  DELETE /:id/leave               – approved member leaves the community
  */
 
@@ -72,16 +70,38 @@ router.get(
          c.avg_score,
          c.max_members,
          c.created_at,
-         COALESCE(u.username, u.full_name, split_part(u.email, '@', 1)) AS leader_username,
+         u.username AS leader_username,
          u.avatar   AS leader_avatar,
          COUNT(cm.user_id) FILTER (WHERE cm.status = 'approved') AS member_count
        FROM communities c
        LEFT JOIN users u ON u.id = c.leader_id
        LEFT JOIN community_members cm ON cm.community_id = c.id
-       GROUP BY c.id, u.username, u.full_name, u.email, u.avatar
+       GROUP BY c.id, u.username, u.avatar
        ORDER BY c.avg_score DESC, c.created_at DESC`
     );
     res.json({ communities: result.rows });
+  })
+);
+
+// ─── GET /:id/my-status  –  get current user's membership status ───────────
+
+router.get(
+  '/:id/my-status',
+  asyncHandler(async (req: AuthRequest, res: Response) => {
+    const { id } = req.params;
+    const userId = req.userId!;
+
+    const result = await query(
+      `SELECT status FROM community_members
+       WHERE community_id = $1 AND user_id = $2`,
+      [id, userId]
+    );
+
+    if (result.rows.length === 0) {
+      return res.json({ status: null }); // never requested
+    }
+
+    res.json({ status: result.rows[0].status });
   })
 );
 
@@ -92,7 +112,7 @@ router.post(
   asyncHandler(async (req: AuthRequest, res: Response) => {
     const body = createCommunitySchema.parse(req.body);
     const userId = req.userId!;
-
+    
     // Create community; creator is immediately the leader and an approved member
     const comResult = await query(
       `INSERT INTO communities (name, description, created_by, leader_id, is_public, max_members)
@@ -113,23 +133,7 @@ router.post(
 
     await updateCommunityAvgScore(community.id);
 
-    res.status(201).json({ community });
-  })
-);
-
-// ─── GET /leading/pending-count – total pending join requests across ──────
-// ─── every community the caller leads (drives the navbar badge) ──────────
-
-router.get(
-  '/leading/pending-count',
-  asyncHandler(async (req: AuthRequest, res: Response) => {
-    const result = await query(
-      `SELECT COUNT(*) FROM community_members cm
-       JOIN communities c ON c.id = cm.community_id
-       WHERE c.leader_id = $1 AND cm.status = 'pending'`,
-      [req.userId]
-    );
-    res.json({ count: parseInt(result.rows[0].count, 10) });
+    
   })
 );
 
@@ -139,31 +143,30 @@ router.get(
   '/:id',
   asyncHandler(async (req: AuthRequest, res: Response) => {
     const { id } = req.params;
-    const userId = req.userId!;
 
     // Community info
-    const comRes = await query(
-      `SELECT
-          c.*,
-          COALESCE(u.username, u.full_name, split_part(u.email, '@', 1)) AS leader_username,
-          u.avatar AS leader_avatar,
-          COUNT(cm.user_id) FILTER (WHERE cm.status = 'approved') AS member_count
-       FROM communities c
-       LEFT JOIN users u
-         ON u.id = c.leader_id
-       LEFT JOIN community_members cm
-         ON cm.community_id = c.id
-       WHERE c.id = $1
-       GROUP BY c.id, u.username, u.full_name, u.email, u.avatar`,
-      [id]
-    );
+ const comRes = await query(
+  `SELECT
+      c.*,
+      u.username AS leader_username,
+      u.avatar AS leader_avatar,
+      COUNT(cm.user_id) FILTER (WHERE cm.status = 'approved') AS member_count
+   FROM communities c
+   LEFT JOIN users u
+     ON u.id = c.leader_id
+   LEFT JOIN community_members cm
+     ON cm.community_id = c.id
+   WHERE c.id = $1
+   GROUP BY c.id, u.username, u.avatar`,
+  [id]
+);
     if (comRes.rows.length === 0) throw new AppError(404, 'Community not found');
 
     // Approved members ranked by community_score DESC
     const membersRes = await query(
       `SELECT
          u.id,
-         COALESCE(u.username, u.full_name, split_part(u.email, '@', 1)) AS username,
+         u.username,
          u.avatar,
          u.experience_level,
          cm.role,
@@ -177,17 +180,7 @@ router.get(
       [id]
     );
 
-    // Caller's own membership status (pending/approved/rejected/left), if any
-    const myStatusRes = await query(
-      `SELECT status FROM community_members WHERE community_id = $1 AND user_id = $2`,
-      [id, userId]
-    );
-
-    res.json({
-      community: comRes.rows[0],
-      members: membersRes.rows,
-      my_status: myStatusRes.rows[0]?.status ?? null,
-    });
+    res.json({ community: comRes.rows[0], members: membersRes.rows });
   })
 );
 
@@ -288,8 +281,7 @@ router.get(
     await assertLeader(id, req.userId!);
 
     const result = await query(
-      `SELECT u.id, COALESCE(u.username, u.full_name, split_part(u.email, '@', 1)) AS username,
-              u.avatar, u.experience_level, cm.requested_at
+      `SELECT u.id, u.username, u.avatar, u.experience_level, cm.requested_at
        FROM community_members cm
        JOIN users u ON u.id = cm.user_id
        WHERE cm.community_id = $1 AND cm.status = 'pending'
