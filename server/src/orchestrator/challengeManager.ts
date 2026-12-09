@@ -6,6 +6,8 @@ import { query } from '../db/index.js';
 import { portManager } from './portManager.js';
 import registry from './challenge-registry.json';
 import { logger } from '../utils/logger.js';
+import { generateUserFlag } from '../services/flagService.js';
+import { randomBytes } from 'crypto';
 
 const execAsync = promisify(exec);
 
@@ -23,6 +25,22 @@ function getNetworkIP(): string {
     }
   }
   return 'localhost';
+}
+
+function getChallengePublicHost(): string {
+  return (
+    config.challenges.challengePublicHost ||
+    config.challenges.hostIp ||
+    getNetworkIP()
+  );
+}
+
+function getChallengePublicUrl(port: number): string {
+  const host = getChallengePublicHost();
+  const protocol =
+    config.challenges.challengePublicProtocol || 'http';
+
+  return `${protocol}://${host}:${port}`;
 }
 
 interface ChallengeDefinition {
@@ -44,7 +62,7 @@ export class ChallengeManager {
 
   async startChallenge(userId: string, challengeId: string): Promise<{ url: string; port: number } | null> {
     // Check if challenge requires Docker (web/terminal types only)
-    const challengeInfo = await query('SELECT challenge_type FROM challenges WHERE id = $1', [challengeId]);
+    const challengeInfo = await query('SELECT challenge_type, flag FROM challenges WHERE id = $1', [challengeId]);
     if (challengeInfo.rows.length === 0) {
       throw new Error('Challenge not found');
     }
@@ -59,16 +77,35 @@ export class ChallengeManager {
       throw new Error('Challenge not found in registry');
     }
 
-    // Stop ALL other running instances for this user (enforce single instance)
-    const allRunning = await query(
-      'SELECT challenge_id, container_id FROM user_challenges WHERE user_id = $1 AND status = $2 AND challenge_id != $3',
-      [userId, 'running', challengeId]
-    );
+    const baseFlag = challengeInfo.rows[0].flag;
 
-    for (const row of allRunning.rows) {
-      logger.info('Stopping previous instance', { userId, challengeId: row.challenge_id });
-      await this.stopChallenge(userId, row.challenge_id);
-    }
+if (!baseFlag) {
+  throw new Error(`No base flag configured for ${challengeId}`);
+}
+
+const userFlag = generateUserFlag(baseFlag, userId);
+
+const jwtSecret =
+  challengeId === 'jwt'
+    ? randomBytes(32).toString('hex')
+    : undefined;
+
+    // Stop ALL other running instances for this user (enforce single instance)
+   const allPrevious = await query(
+  `SELECT challenge_id
+   FROM user_challenges
+   WHERE user_id = $1 AND challenge_id != $2`,
+  [userId, challengeId]
+);
+
+for (const row of allPrevious.rows) {
+  logger.info('Stopping previous instance', {
+    userId,
+    challengeId: row.challenge_id
+  });
+
+  await this.stopChallenge(userId, row.challenge_id);
+}
 
     const existing = await query(
       'SELECT container_id, instance_port, status FROM user_challenges WHERE user_id = $1 AND challenge_id = $2',
@@ -76,15 +113,15 @@ export class ChallengeManager {
     );
 
     if (existing.rows.length > 0 && existing.rows[0].status === 'running') {
-      const host = config.challenges.hostIp || getNetworkIP();
+      const url = getChallengePublicUrl(existing.rows[0].instance_port);
       logger.debug('Reusing existing challenge instance', { userId, challengeId, port: existing.rows[0].instance_port });
-      return {
-        url: `http://${host}:${existing.rows[0].instance_port}`,
-        port: existing.rows[0].instance_port
-      };
+return {
+  url,
+  port: existing.rows[0].instance_port
+};
     }
 
-    if (existing.rows.length > 0 && existing.rows[0].container_id) {
+    if (existing.rows.length > 0 ) {
       await this.stopChallenge(userId, challengeId);
     }
 
@@ -93,12 +130,26 @@ export class ChallengeManager {
       throw new Error('No available ports');
     }
 
-    const containerName = `user-${userId.substring(0, 8)}-${challengeId}`;
+    const safeChallengeId = challengeId.replace(/[^a-zA-Z0-9_-]/g, '-');
+
+const containerName =
+  `cytutor-${userId.substring(0, 8)}-${safeChallengeId}`;
 
     try {
-      const { stdout } = await execAsync(
-        `docker run -d --name ${containerName} -p ${port}:${definition.internalPort} --memory="256m" --cpus="0.5" ${definition.image}`
-      );
+const jwtSecretArg = jwtSecret
+  ? `-e JWT_SECRET=${jwtSecret}`
+  : '';
+
+const { stdout } = await execAsync(
+  `docker run -d --name ${containerName} ` +
+  `-p ${port}:${definition.internalPort} ` +
+  `-e FLAG=${userFlag} ` +
+  `${jwtSecretArg} ` +
+  `--memory="256m" ` +
+  `--cpus="0.5" ` +
+  `--restart=no ` +
+  `${definition.image}`
+);
 
       const containerId = stdout.trim();
 
@@ -112,13 +163,20 @@ export class ChallengeManager {
 
       setTimeout(() => this.autoCleanup(userId, challengeId), CONTAINER_TIMEOUT);
 
-      const host = config.challenges.hostIp || getNetworkIP();
-      logger.info('Challenge instance started', { userId, challengeId, port, containerId });
-      
-      return {
-        url: `http://${host}:${port}`,
-        port
-      };
+      const url = getChallengePublicUrl(port);
+
+logger.info('Challenge instance started', {
+  userId,
+  challengeId,
+  port,
+  containerId,
+  url
+});
+
+return {
+  url,
+  port
+};
     } catch (error) {
       await portManager.free(port);
       logger.error('Failed to start challenge instance', { userId, challengeId, error });
@@ -132,19 +190,38 @@ export class ChallengeManager {
       [userId, challengeId]
     );
 
-    if (result.rows.length === 0 || !result.rows[0].container_id) {
-      return false;
-    }
+if (result.rows.length === 0) {
+  return false;
+}
 
-    const { container_id, instance_port } = result.rows[0];
+const { container_id, instance_port } = result.rows[0];
 
-    try {
-      await execAsync(`docker stop ${container_id}`);
-      await execAsync(`docker rm ${container_id}`);
-      logger.info('Challenge instance stopped', { userId, challengeId, containerId: container_id });
-    } catch (error) {
-      logger.error('Error stopping container', { userId, challengeId, containerId: container_id, error });
-    }
+const safeChallengeId = challengeId.replace(/[^a-zA-Z0-9_-]/g, '-');
+const expectedName =
+  `cytutor-${userId.substring(0, 8)}-${safeChallengeId}`;
+
+try {
+  // Remove by ID when available; otherwise use the predictable name.
+  await execAsync(`docker rm -f ${container_id || expectedName}`);
+
+  logger.info('Challenge instance removed', {
+    userId,
+    challengeId,
+    containerId: container_id,
+    containerName: expectedName
+  });
+} catch (error) {
+  // If the stored ID is stale, try the expected container name.
+  try {
+    await execAsync(`docker rm -f ${expectedName}`);
+  } catch (fallbackError) {
+    logger.warn('Container may already be absent or could not be removed', {
+      userId,
+      challengeId,
+      containerName: expectedName
+    });
+  }
+}
 
     if (instance_port) {
       await portManager.free(instance_port);
