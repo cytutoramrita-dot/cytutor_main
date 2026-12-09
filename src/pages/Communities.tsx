@@ -114,9 +114,9 @@ const Communities: React.FC = () => {
           >
             {/* Community name */}
             <div className="flex items-center justify-between mb-2">
-              <h2 className="text-lg font-bold group-hover:text-neon-green transition">
-                {c.name}
-              </h2>
+<h2 className="text-lg font-bold text-gray-700 dark:text-gray-200 group-hover:text-neon-green transition-colors">
+  {c.name}
+</h2>
                 <span
     className={`text-xs px-2 py-1 rounded font-semibold ${
       c.is_public
